@@ -15,10 +15,10 @@
 /* VOICE: 清爽、實用，一本隨身帳簿（沿用法國版介面）
    IDEA: 地鐵票般的結算卡 + 一路延長的收據；主辦人中心是一疊帳本
    PICTURE: 成員餘額格 + 「誰該給誰」箭頭 + 身上外幣現金
-   COLOUR/TYPE: 暖白底 #f6f4f0、白紙、深墨、紅 #d81f34 主色（新加坡版配色）、綠表示應收；Noto Sans TC
-   （CSS 變數 --blue 是「主色」，沿用舊名，目前是紅色）
+   COLOUR/TYPE: 暖白底 #f6f4f0、白紙、深墨、飽和黃 #F2B705 主色（黃底配黑字）、紅色只用在應付與刪除、綠表示應收；Noto Sans TC
+   （CSS 變數 --blue 是「主色」，沿用舊名，目前是黃色；--acc-ink 是放在淺色底上的深黃字）
    LAYOUT: 單欄、手機優先、底部分頁列、無橫向捲動 */
-:root{color-scheme:light dark;--bg:light-dark(#f6f4f0,#121314);--paper:light-dark(#fff,#1c1d1f);--ink:light-dark(#18181a,#f1efe9);--mute:light-dark(#6b6a66,#a3a19b);--line:light-dark(#e6e2da,#2e2f32);--blue:light-dark(#d81f34,#ff5a6b);--red:light-dark(#d81f34,#ff5a6b);--mint:light-dark(#0b8a6a,#3fd0a6);--soft:light-dark(#fdeced,#3a1d21);--warn:light-dark(#fff4dc,#3a2e12)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f0,#121314);--paper:light-dark(#fff,#1c1d1f);--ink:light-dark(#18181a,#f1efe9);--mute:light-dark(#6b6a66,#a3a19b);--line:light-dark(#e6e2da,#2e2f32);--blue:#F2B705;--on-acc:#18181a;--acc-ink:light-dark(#8a6400,#ffd24d);--red:light-dark(#d81f34,#ff5a6b);--mint:light-dark(#0b8a6a,#3fd0a6);--soft:light-dark(#fdf1c8,#3a3012);--warn:light-dark(#fff4dc,#3a2e12)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{overflow-x:hidden}
@@ -28,7 +28,7 @@ h1{font-size:26px;line-height:1.1;margin:4px 0 4px;font-weight:900;overflow-wrap
 h2{font-size:19px;margin:22px 0 10px}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+:focus-visible{outline:3px solid var(--acc-ink);outline-offset:2px}
 [hidden]{display:none!important}
 .ro .w{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -39,7 +39,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 
 <style>
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.top h1 span{color:var(--blue)}
+.top h1 span{background:var(--blue);color:var(--on-acc);padding:0 8px;border-radius:6px;margin-left:2px}
 .sub{font-size:14px;color:var(--mute);word-break:keep-all;overflow-wrap:anywhere}
 .sync{font-size:13px;color:var(--mute)}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 1px 0 var(--line)}
@@ -50,7 +50,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .who .v{font-size:17px;font-weight:700}
 .pos{color:var(--mint)}.neg{color:var(--red)}
 .tx{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px dashed var(--line);font-size:16px;flex-wrap:wrap}
-.tx .arrow{color:var(--blue);font-weight:700}
+.tx .arrow{color:var(--acc-ink);font-weight:700}
 .tx .amt{margin-left:auto;font-weight:700}
 .wl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px;font-size:14px;padding-top:8px;border-top:1px dashed var(--line)}
 .wl>span{display:flex;justify-content:space-between;gap:4px}
@@ -82,8 +82,8 @@ textarea{min-height:110px;font-size:14px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{flex:1 1 0;min-height:44px;border:1px solid var(--line);background:var(--paper);border-radius:10px;cursor:pointer;padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seg.six button{flex:1 1 calc(33% - 6px)}
-.seg button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
-#catSeg button.on{background:var(--c,var(--blue));border-color:var(--c,var(--blue))}
+.seg button.on{background:var(--blue);border-color:var(--blue);color:var(--on-acc);font-weight:700}
+#catSeg button.on{background:var(--c,var(--blue));border-color:var(--c,var(--blue));color:#fff}
 #catSeg button sup{font-size:11px;font-weight:900;margin-left:3px;background:rgba(255,255,255,.3);border-radius:8px;padding:0 5px}
 .tag.sec{background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent);font-weight:500}
 .two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px}
@@ -93,7 +93,7 @@ textarea{min-height:110px;font-size:14px}
 .note{font-size:14px;color:var(--mute);margin-top:6px}
 .cust{display:grid;grid-template-columns:6em minmax(0,1fr);gap:8px;align-items:center;margin:6px 0}
 .cust span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.save{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:18px;margin-top:8px;cursor:pointer}
+.save{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--blue);color:var(--on-acc);font-weight:700;font-size:18px;margin-top:8px;cursor:pointer}
 .save:disabled{opacity:.55}
 .ghost{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:transparent;margin-top:8px;cursor:pointer}
 .danger{color:var(--red)}
@@ -106,7 +106,7 @@ textarea{min-height:110px;font-size:14px}
 .prow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mini{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .mini button{border:0;background:var(--paper);min-height:44px;padding:0 10px;cursor:pointer;font-size:14px}
-.mini button.on{background:var(--blue);color:#fff;font-weight:700}
+.mini button.on{background:var(--blue);color:var(--on-acc);font-weight:700}
 .prow.e .mini{opacity:.4}
 .ok{color:var(--mint)}
 </style>
@@ -124,7 +124,8 @@ textarea{min-height:110px;font-size:14px}
   <div class="row" id="payRow"><label class="t">付款方式</label><div class="seg" id="paySeg"></div></div>
   <div class="row"><div class="lrow"><label class="t" style="margin:0">誰付的錢</label><label class="note mtog" id="multiWrap"><input type="checkbox" id="multiOn">多人付款</label></div>
     <div class="seg six" id="payerSeg" style="margin-top:4px"></div><div id="multiBody"></div>
-    <label class="note" id="feeWrap" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="feeOn" style="width:20px;height:20px"> <span id="feeTxt">加收信用卡手續費</span> <span id="feePctTxt"></span></label></div>
+    <label class="note" id="feeWrap" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="feeOn" style="width:20px;height:20px"> <span id="feeTxt">加收信用卡手續費</span> <span id="feePctTxt"></span></label>
+    <div id="rsWrap" style="margin-top:8px"><label class="t" style="margin-bottom:4px">刷卡回饋怎麼算</label><div class="seg" id="rsSeg"></div><div class="note" id="rsTxt"></div></div></div>
   <div class="row"><label class="t" id="splitLbl">怎麼分</label><div class="seg" id="splitSeg"><button type="button" data-v="equal">平分</button><button type="button" data-v="one">某人的</button><button type="button" data-v="custom">各自金額</button></div>
     <div id="splitBody" style="margin-top:8px"></div></div>
   <div class="row"><label class="t" for="date">日期</label><input type="date" id="date"></div>
@@ -148,7 +149,7 @@ textarea{min-height:110px;font-size:14px}
 .it .m{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
 .it .m2{font-size:13px;color:var(--mute);text-align:right}
 .it .nt{grid-column:1/-1;font-size:13px;color:var(--ink);opacity:.8;overflow-wrap:anywhere}
-.tag{display:inline-block;font-size:12px;font-weight:700;padding:0 6px;border-radius:6px;background:color-mix(in srgb,var(--c,var(--blue)) 16%,transparent);color:var(--c,var(--blue));margin-right:4px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:0 6px;border-radius:6px;background:color-mix(in srgb,var(--c,var(--blue)) 16%,transparent);color:var(--c,var(--acc-ink));margin-right:4px}
 .chip.cc.on{background:var(--c);border-color:var(--c);color:#fff}
 .empty{padding:28px 12px;text-align:center;color:var(--mute)}
 </style>
@@ -202,10 +203,11 @@ th{font-weight:500;color:var(--mute);font-size:13px}
   <div class="row"><label class="t">成員名字</label><div id="nameIn"></div></div>
   <div class="row" id="rateRow"><label class="t" for="rate" id="rateL"></label><input type="number" id="rate" step="0.0001" inputmode="decimal"></div>
   <div class="row"><label class="t" for="fee">信用卡海外手續費（%）</label><input type="number" id="fee" step="0.1" inputmode="decimal"></div>
+  <div class="row"><label class="t">每個人信用卡的回饋率（%，海外消費）</label><div id="rwIn"></div><div class="note" id="rwNet"></div><div class="note">填卡片的回饋率就好（例如 3.5），不用先扣手續費；手續費會另外計算。記帳時可以選回饋「自留／抵手續費／分給大家」。</div></div>
   <button class="save w" type="submit" id="sfBtn">儲存設定</button>
   <p class="note" id="setMsg"></p>
   <p class="note">人數、分類、幣別、日期由主辦人在「管理中心」修改。</p>
-  <p class="note">程式版本 2026-12-07-H</p>
+  <p class="note">程式版本 2026-12-07-J</p>
 </form>
 <h2>匯出</h2>
 <div class="card"><button class="ghost" id="copyCsv" type="button" style="margin:0">複製全部明細（CSV，可貼到 Excel / Google 試算表）</button><p class="note" id="copyMsg"></p></div>
@@ -218,7 +220,7 @@ th{font-weight:500;color:var(--mute);font-size:13px}
 .trip b{font-size:17px;overflow-wrap:anywhere}
 .trip .m{font-size:13px;color:var(--mute);grid-column:1/-1}
 .trip .r{text-align:right;font-weight:700}
-.badge{display:inline-block;font-size:12px;padding:0 6px;border-radius:6px;background:var(--soft);color:var(--blue);margin-right:4px;font-weight:700}
+.badge{display:inline-block;font-size:12px;padding:0 6px;border-radius:6px;background:var(--soft);color:var(--acc-ink);margin-right:4px;font-weight:700}
 .badge.g{background:var(--bg);color:var(--mute)}
 .catrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;margin:6px 0}
 .sw{display:flex;gap:4px;flex-wrap:wrap}
@@ -232,6 +234,13 @@ th{font-weight:500;color:var(--mute);font-size:13px}
 .urow.off{opacity:.6}.urow .m{font-size:13px;color:var(--mute);grid-column:1/-1}
 .mgr label{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--line)}
 .mgr input{width:20px;height:20px}
+/* 登入畫面：卡片置中、標題放大置中 */
+.view.on.auth{display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 150px)}
+.auth .top{justify-content:center;text-align:center}
+.auth .oc{font-size:34px;line-height:1.15}
+.auth .oc span{display:inline-block;margin-top:6px}
+.only-auth{display:none}.auth .only-auth{display:block;margin-top:8px}
+.auth form.card{margin-top:22px!important}
 .linkbox{font-size:13px;word-break:break-all;background:var(--bg);padding:8px 10px;border-radius:8px;margin:6px 0;color:var(--mute)}
 </style>
 <section class="view" id="v-home">
@@ -243,8 +252,8 @@ th{font-weight:500;color:var(--mute);font-size:13px}
   <button class="ghost" id="toAdmin" type="button">進入主辦人管理中心</button>
 </section>
 
-<section class="view" id="v-login">
-  <div class="top"><h1 id="lgName">帳本</h1></div>
+<section class="view auth" id="v-login">
+  <div class="top"><div class="ttl"><h1 id="lgName">帳本</h1><div class="sub only-auth">輸入密碼進入帳本</div></div></div>
   <form class="card" id="lgF" style="margin-top:14px">
     <div class="row"><label class="t" for="lgPw">這本帳本有設定密碼</label><input type="password" id="lgPw" autocomplete="current-password" placeholder="輸入帳本密碼"></div>
     <div class="err" id="lgErr"></div>
@@ -253,7 +262,7 @@ th{font-weight:500;color:var(--mute);font-size:13px}
 </section>
 
 <section class="view" id="v-admin">
-  <div class="top"><div><h1>主辦人<span>管理中心</span></h1><div class="sub" id="admWho"></div></div><button class="tbtn" id="admOut" type="button" hidden>登出</button></div>
+  <div class="top"><div class="ttl"><h1 class="oc">Organizer <span>Center</span></h1><div class="sub" id="admWho"></div><div class="sub only-auth">旅遊分帳平台</div></div><button class="tbtn" id="admOut" type="button" hidden>登出</button></div>
   <form class="card" id="admAuth" style="margin-top:14px" hidden>
     <p id="admAuthTxt" class="note" style="margin-top:0"></p>
     <div class="row"><input type="text" id="admUser" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="帳號"></div>
@@ -300,7 +309,7 @@ th{font-weight:500;color:var(--mute);font-size:13px}
       <input type="password" id="apNew" placeholder="新密碼（至少 6 個字）" autocomplete="new-password" style="margin-top:8px">
       <button class="save" type="submit">更換</button><p class="note" id="apMsg"></p>
     </form>
-    <p class="note" style="text-align:center">程式版本 2026-12-07-H</p>
+    <p class="note" style="text-align:center">程式版本 2026-12-07-J</p>
   </div>
 </section>
 
@@ -327,10 +336,12 @@ th{font-weight:500;color:var(--mute);font-size:13px}
 
 </div>
 
+<footer class="credit">@design•emily</footer>
 <style>
+.credit{text-align:center;font-size:13px;color:var(--mute);padding:18px 0 6px;letter-spacing:.3px}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px max(8px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom));z-index:5}
 nav button{border:0;background:none;min-height:48px;border-radius:10px;cursor:pointer;color:var(--mute);font-weight:500}
-nav button.on{color:var(--blue);background:var(--soft);font-weight:700}
+nav button.on{color:var(--acc-ink);background:var(--soft);font-weight:700}
 .ro nav{grid-template-columns:repeat(3,1fr)}
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
 .dlg.on{display:flex}
@@ -347,8 +358,8 @@ nav button.on{color:var(--blue);background:var(--soft);font-weight:700}
 .cres{font-size:34px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
 .ckeys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .ckeys button{min-height:54px;border:1px solid var(--line);background:var(--paper);border-radius:12px;font-size:22px;cursor:pointer}
-.ckeys .op{background:var(--soft);color:var(--blue);font-weight:700}
-.ckeys .eq{grid-row:span 2;background:var(--blue);color:#fff;font-weight:700}
+.ckeys .op{background:var(--soft);color:var(--acc-ink);font-weight:700}
+.ckeys .eq{grid-row:span 2;background:var(--blue);color:var(--on-acc);font-weight:700}
 .ckeys .z{grid-column:span 2}
 </style>
 <div class="dlg" id="calc"><div class="card cbox" role="dialog" aria-label="計算機">
@@ -397,9 +408,9 @@ const curN=c=>(CUR[c]||[c])[0], curS=c=>(CUR[c]||[,c+' '])[1], curD=c=>(CUR[c]||
 const DEFCATS=[{k:'food',n:'食物',c:'#d9480f'},{k:'transport',n:'交通',c:'#1971c2'},{k:'shop',n:'購物',c:'#a61e8a'},{k:'gift',n:'禮物',c:'#b8860b'},{k:'treat',n:'請客',c:'#c2255c'},{k:'other',n:'其他',c:'#5c5f66'}];
 const PALETTE=['#d9480f','#1971c2','#a61e8a','#b8860b','#5c5f66','#2b8a3e','#c2255c','#0c8599','#7048e8','#e67700'];
 const REPAY={k:'repay',n:'轉錢',c:'#0b8a6a'};
-const THEMES=[['預設紅',['#d81f34']],['藍',['#1f4fd1']],['法國',['#1f4fd1','#ffffff','#d42a3e']],['義大利',['#009246','#ffffff','#ce2b37']],['德國',['#000000','#dd0000','#ffce00']],['日本',['#ffffff','#bc002d','#ffffff']],['韓國',['#ffffff','#cd2e3a','#0047a0']],['新加坡',['#ef3340','#ffffff']],['英國',['#012169','#ffffff','#c8102e']],['泰國',['#a51931','#ffffff','#2d2a4a']],['西班牙',['#aa151b','#f1bf00','#aa151b']],['荷蘭',['#ae1c28','#ffffff','#21468b']],['紅',['#d42a3e']],['綠',['#2b8a3e']],['青',['#0c8599']],['紫',['#7048e8']],['橘',['#e67700']],['金',['#b8860b']],['黑',['#151821']]];
-const stripe=th=>{th=(th&&th.length?th:['#d81f34']).filter(c=>/^#[0-9a-f]{6}$/i.test(c));if(!th.length)th=['#d81f34'];const w=100/th.length;return 'linear-gradient(90deg,'+th.map((c,i)=>`${c} ${(i*w).toFixed(2)}% ${((i+1)*w).toFixed(2)}%`).join(',')+')'};
-const mainCol=th=>(th||[]).find(c=>/^#[0-9a-f]{6}$/i.test(c)&&!/^#f{6}$/i.test(c))||'#d81f34';
+const THEMES=[['預設黃',['#F2B705']],['紅',['#d81f34']],['藍',['#1f4fd1']],['法國',['#1f4fd1','#ffffff','#d42a3e']],['義大利',['#009246','#ffffff','#ce2b37']],['德國',['#000000','#dd0000','#ffce00']],['日本',['#ffffff','#bc002d','#ffffff']],['韓國',['#ffffff','#cd2e3a','#0047a0']],['新加坡',['#ef3340','#ffffff']],['英國',['#012169','#ffffff','#c8102e']],['泰國',['#a51931','#ffffff','#2d2a4a']],['西班牙',['#aa151b','#f1bf00','#aa151b']],['荷蘭',['#ae1c28','#ffffff','#21468b']],['綠',['#2b8a3e']],['青',['#0c8599']],['紫',['#7048e8']],['橘',['#e67700']],['金',['#b8860b']],['黑',['#151821']]];
+const stripe=th=>{th=(th&&th.length?th:['#F2B705']).filter(c=>/^#[0-9a-f]{6}$/i.test(c));if(!th.length)th=['#F2B705'];const w=100/th.length;return 'linear-gradient(90deg,'+th.map((c,i)=>`${c} ${(i*w).toFixed(2)}% ${((i+1)*w).toFixed(2)}%`).join(',')+')'};
+const mainCol=th=>(th||[]).find(c=>/^#[0-9a-f]{6}$/i.test(c)&&!/^#f{6}$/i.test(c))||'#F2B705';
 let trip=null,cfg={names:[],rate:1,fee:1.5,fx:[],cats:DEFCATS},P=0,IDX=[],FC='TWD',SC='TWD',CATS=[],COL={};
 let rows=[],tok='',tripId='',role='read',canWrite=false,show='TWD',editId=null,fltCat='all',fltP=-1,q='',me=0,cur=null,mode='home';
 const catName=k=>(CATS.find(c=>c[0]===k)||[,k])[1];
@@ -409,7 +420,7 @@ const tagsHtml=r=>catsOf(r).map((k,i)=>`<span class="tag ${i?'sec':''}" style="$
 const cv=k=>`--c:${COL[k]||'#5c5f66'}`;
 const nm=i=>cfg.names[i]??('第'+(+i+1)+'位');
 function applyTrip(t){
-  trip=t;cfg={names:t.cfg.names||[],rate:+t.cfg.rate||1,fee:+(t.cfg.fee??1.5),fx:t.cfg.fx||[],cats:(t.cfg.cats&&t.cfg.cats.length?t.cfg.cats:DEFCATS)};
+  trip=t;cfg={names:t.cfg.names||[],rate:+t.cfg.rate||1,fee:+(t.cfg.fee??1.5),fx:t.cfg.fx||[],cats:(t.cfg.cats&&t.cfg.cats.length?t.cfg.cats:DEFCATS),rewards:Array.isArray(t.cfg.rewards)?t.cfg.rewards:[]};
   P=cfg.names.length;IDX=[...Array(P).keys()];FC=t.fc;SC=t.sc;
   document.documentElement.style.setProperty('--stripe',stripe(t.cfg.theme));
   CATS=[...cfg.cats.map(c=>[c.k,c.n]),[REPAY.k,REPAY.n]];COL={};[...cfg.cats,REPAY].forEach(c=>COL[c.k]=/^#[0-9a-f]{6}$/i.test(c.c)?c.c:'#5c5f66');
@@ -426,22 +437,31 @@ const isCashF=r=>r.cur===FC&&r.pay==='cash';
 const wallet=i=>(cfg.fx||[]).filter(x=>x.who===i).reduce((s,x)=>s+(+x.fc||0),0)
   +rows.filter(r=>isCashF(r)&&r.cat==='repay'&&+r.owner===i).reduce((s,r)=>s+(+r.amt||0),0)
   -rows.filter(r=>r.cur===FC).reduce((s,r)=>s+payersOf(r).filter(p=>p.i===i&&p.pay==='cash').reduce((a,p)=>a+p.amt,0),0);
+// 信用卡回饋：每人在設定裡的回饋率（%），只算用旅行幣別刷卡的部分，以刷卡金額計算（不含手續費）
+// 回饋處理 r.rmode：'offset' 先抵手續費、剩下自留（新帳預設）／'share' 分給大家／'keep' 全部自留（舊帳沒有這個欄位時）
+const rwRate=i=>Math.max(0,+(cfg.rewards||[])[i]||0);
+const rmodeOf=r=>r.rmode==='share'||r.rshare?'share':r.rmode==='offset'?'offset':'keep';
+const RMODES=[['keep','自留'],['offset','抵手續費'],['share','分給大家']];
 function calc(r){
-  let base=0,fee=0;const paid=IDX.map(()=>0),pct=+(r.feePct??cfg.fee)||0;
-  payersOf(r).forEach(p=>{const b=p.amt*partRate(r,p),f=p.pay==='card'&&r.feeOn?b*pct/100:0;base+=b;fee+=f;if(p.i<P)paid[p.i]+=b+f});
-  const total=base+fee;
+  let base=0,fee=0,reward=0,rwShared=0;const paid=IDX.map(()=>0),kept=IDX.map(()=>0),pct=+(r.feePct??cfg.fee)||0,mode=rmodeOf(r);
+  payersOf(r).forEach(p=>{const b=p.amt*partRate(r,p),f=p.pay==='card'&&r.feeOn?b*pct/100:0;
+    const rw=p.pay==='card'&&r.cur===FC&&r.cat!=='repay'?b*rwRate(p.i)/100:0;
+    const give=mode==='share'?rw:mode==='offset'?Math.min(f,rw):0;   // 讓這筆變便宜的部分
+    base+=b;fee+=f;reward+=rw;rwShared+=give;
+    if(p.i<P){paid[p.i]+=b+f-give;kept[p.i]+=rw-give}});
+  const total=base+fee-rwShared;
   let w=IDX.map(()=>0);
   if(r.cat==='repay'||r.split==='one'){const o=+r.owner||0;if(o<P)w[o]=1}
   else if(r.split==='equal')(r.who||IDX).forEach(i=>{if(i<P)w[i]=1});
   else w=IDX.map(i=>+(r.parts||[])[i]||0);
   const sw=w.reduce((a,b)=>a+b,0)||1;
-  return {base,fee,total,paid,share:w.map(x=>total*x/sw)};
+  return {base,fee,total,paid,reward,rwShared,kept,share:w.map(x=>total*x/sw)};
 }
 function totals(){
-  const z=()=>IDX.map(()=>0),paid=z(),owe=z(),spend=z(),cats={};
-  rows.forEach(r=>{const c=calc(r);c.paid.forEach((v,i)=>paid[i]+=v);c.share.forEach((s,i)=>{owe[i]+=s;if(r.cat!=='repay')spend[i]+=s});
+  const z=()=>IDX.map(()=>0),paid=z(),owe=z(),spend=z(),kept=z(),cats={};
+  rows.forEach(r=>{const c=calc(r);c.paid.forEach((v,i)=>paid[i]+=v);c.kept.forEach((v,i)=>kept[i]+=v);c.share.forEach((s,i)=>{owe[i]+=s;if(r.cat!=='repay')spend[i]+=s});
     if(r.cat!=='repay')cats[r.cat]=(cats[r.cat]||0)+c.total});
-  return {paid,owe,spend,cats,net:paid.map((p,i)=>p-owe[i])};
+  return {paid,owe,spend,kept,cats,net:paid.map((p,i)=>p-owe[i])};
 }
 function settle(net){
   const a=net.map((v,i)=>({i,v:Math.round(v*100)/100})),out=[];
@@ -515,7 +535,10 @@ function drawForm(){
     $$('[data-mpay]').forEach(el=>el.onclick=e=>{const b=e.target.closest('button');if(!b)return;F.mp[+el.dataset.mpay].pay=b.dataset.v;if(b.dataset.v==='card'&&F.cur===FC&&FC!==SC)F.feeOn=true;drawForm()});
   }else $('#multiBody').innerHTML='';
   const anyCard=F.multi?F.mp.some(x=>x.pay==='card'):F.pay==='card';
-  $('#feeWrap').style.display=anyCard?'flex':'none';$('#feeOn').checked=!!F.feeOn;$('#feePctTxt').textContent=`(${cfg.fee}%)`;$('#feeTxt').textContent=F.multi?'刷卡的部分加收手續費':'加收信用卡手續費';$('#splitSeg').style.display=rep?'none':'flex';$('#splitLbl').textContent=rep?'給誰':'怎麼分';
+  $('#feeWrap').style.display=anyCard?'flex':'none';$('#feeOn').checked=!!F.feeOn;
+  syncPayers();const rwAny=!rep&&F.cur===FC&&payersOf(F).some(p=>p.pay==='card'&&rwRate(p.i)>0);
+  $('#rsWrap').hidden=!rwAny;F.rmode=rmodeOf(F.rmode?F:{rmode:'offset'});
+  seg($('#rsSeg'),RMODES,F.rmode,v=>{F.rmode=v});$('#feePctTxt').textContent=`(${cfg.fee}%)`;$('#feeTxt').textContent=F.multi?'刷卡的部分加收手續費':'加收信用卡手續費';$('#splitSeg').style.display=rep?'none':'flex';$('#splitLbl').textContent=rep?'給誰':'怎麼分';
   $$('#splitSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===F.split));
   const sb=$('#splitBody'),pick=(id,on)=>`<div class="seg six" id="${id}">${IDX.map(i=>`<button type="button" data-v="${i}" class="${on(i)?'on':''}">${esc(nm(i))}</button>`).join('')}</div>`;
   if(rep||F.split==='one'){sb.innerHTML=pick('ownSeg',i=>+F.owner===i)+`<div class="note">${rep?`還款，或把現金交給別人：付款人把錢給這個人（${esc(curN(FC))}現金會跟著轉過去）`:'這筆是誰的東西？付款人不是他，就會記成他欠付款人'}</div>`;
@@ -529,6 +552,7 @@ function drawForm(){
 }
 $('#splitSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.split=b.dataset.v;drawForm()};
 $('#feeOn').onchange=e=>{F.feeOn=e.target.checked;preview()};
+
 $('#multiOn').onchange=e=>{F.multi=e.target.checked;
   if(F.multi){const a=$('#amt').value;F.mp=IDX.map(i=>({amt:i===+F.payer&&a?a:'',pay:F.pay||'card'}))}
   else{const first=F.mp.findIndex(x=>+x.amt>0);if(first>=0){F.payer=first;F.pay=F.mp[first].pay}}
@@ -549,6 +573,11 @@ function preview(){
   const c=calc(multiOk?F:{...F,payers:undefined});
   const rt=x=>x.toFixed(4).replace(/0+$/,'').replace(/\.$/,'');
   let s=`合計 ${money(c.total,SC)}`+(F.cur===FC&&FC!==SC&&!multiOk?`（${money(a,FC)} × ${rt(rateFor(F))}${F.rate?' 這筆匯率':F.pay==='cash'?' 現金匯率':' 刷卡匯率'}）`:'')+(multiOk?`（${payersOf(F).map(p=>`${nm(p.i)} ${money(p.amt,F.cur)}${p.pay==='card'?'刷卡':'現金'}`).join('、')}）`:'')+(c.fee?`，含手續費 ${money(c.fee,SC)}`:'');
+  $('#rsTxt').textContent='';
+  if(c.reward>0.004){const rs=payersOf(F).filter(p=>p.pay==='card'&&rwRate(p.i)>0).map(p=>`${nm(p.i)} ${rwRate(p.i)}%`).join('、');
+    const kept=c.reward-c.rwShared,m=rmodeOf(F);
+    const how=m==='share'?`全部分給大家`:m==='offset'?`抵手續費 ${money(c.rwShared,SC)}，付款人自留 ${money(kept,SC)}`:`付款人全部自留`;
+    $('#rsTxt').textContent=`回饋 ${rs}，約 ${money(c.reward,SC)}：${how}`;s+=`，回饋 ${money(c.reward,SC)}（${how}）`}
   s+='｜'+c.share.map((v,i)=>v>0.004?`${nm(i)} ${money(v,SC)}`:'').filter(Boolean).join('、');
   $('#preview').textContent=s;
   const rm=$('#remain');if(rm){const sum=F.parts.reduce((x,y)=>x+(+y||0),0);const d=a-sum;rm.textContent=Math.abs(d)<0.005?'✓ 金額剛好':`還差 ${d.toFixed(2)} ${curN(F.cur)}（手續費會依比例自動加上）`}
@@ -565,9 +594,9 @@ $('#f').onsubmit=async e=>{e.preventDefault();
   if(F.multi){const s=(F.payers||[]).reduce((x,y)=>x+y.amt,0);if(!(F.payers||[]).length||Math.abs(s-a)>0.01){err.textContent='每個人付的金額加起來要等於總金額';return}}
   const old=rows.find(x=>x.id===F.id);
   F.cats=catsOf(F).slice(0,2);F.cat=F.cats[0];
-  const r={...F,amt:a,item:$('#item').value.trim()||catName(F.cat),note:$('#note').value.trim(),rate:F.rate||0,
+  const r={...F,rmode:rmodeOf(F),amt:a,item:$('#item').value.trim()||catName(F.cat),note:$('#note').value.trim(),rate:F.rate||0,
     date:$('#date').value||today(),split:rep?'one':F.split,feePct:F.feePct??cfg.fee,ts:F.ts||Date.now(),parts:F.parts.map(x=>+x||0)};
-  delete r.rev;delete r.multi;delete r.mp;
+  delete r.rev;delete r.multi;delete r.mp;delete r.rshare;
   if(F.multi&&F.payers.length>1){r.payers=F.payers.map(p=>({i:p.i,amt:p.amt,pay:p.pay}));r.payer=r.payers[0].i;r.pay=r.payers[0].pay}
   else{if(F.multi&&F.payers.length===1){r.payer=F.payers[0].i;r.pay=F.payers[0].pay}delete r.payers}
   if(old&&old.rev)r.rev=old.rev;
@@ -639,7 +668,7 @@ $('#list').onclick=e=>{const it=e.target.closest('.it[data-id]');if(!it)return;c
   $('#dlgBody').innerHTML=`<h2 style="margin-top:0">${tagsHtml(cur)}${esc(cur.item)}</h2>${cur.note?`<p class="note" style="color:var(--ink)">📝 ${esc(cur.note)}</p>`:''}<table>
   <tr><td>日期</td><td>${esc(cur.date)}</td></tr><tr><td>原始金額</td><td class="num">${money(+cur.amt,cur.cur)}</td></tr>
   ${cur.cur===FC&&FC!==SC&&payersOf(cur).length===1?`<tr><td>匯率</td><td class="num">${rateFor(cur).toFixed(4)}（${+cur.rate>0?'這筆指定':cur.pay==='cash'?'現金':'刷卡'}）</td></tr>`:''}<tr><td>換算${esc(curN(SC))}</td><td class="num">${money(c.base,SC)}</td></tr>
-  ${c.fee?`<tr><td>信用卡手續費</td><td class="num">${money(c.fee,SC)}</td></tr>`:''}<tr><td><b>合計</b></td><td class="num"><b>${money(c.total,SC)}</b></td></tr>
+  ${c.fee?`<tr><td>信用卡手續費</td><td class="num">${money(c.fee,SC)}</td></tr>`:''}${c.reward>0.004?`<tr><td>刷卡回饋 ${money(c.reward,SC)}</td><td class="num">${rmodeOf(cur)==='share'?`分給大家 −${money(c.rwShared,SC)}`:rmodeOf(cur)==='offset'?`抵手續費 −${money(c.rwShared,SC)}・自留 ${money(c.reward-c.rwShared,SC)}`:'付款人自留'}</td></tr>`:''}<tr><td><b>合計</b></td><td class="num"><b>${money(c.total,SC)}</b></td></tr>
   ${payersOf(cur).length===1?`<tr><td>付款人</td><td>${esc(nm(cur.payer))}・${cur.pay==='card'?'信用卡':'現金'}</td></tr>`:payersOf(cur).map(p=>`<tr><td>${esc(nm(p.i))} 付</td><td class="num">${money(p.amt,cur.cur)}・${p.pay==='card'?'刷卡':'現金'}${cur.cur===FC&&FC!==SC?`・匯率 ${partRate(cur,p).toFixed(3)}`:''}</td></tr>`).join('')}${c.share.map((s,i)=>s>0.004?`<tr><td>${esc(nm(i))} ${cur.cat==='repay'?'收到':'負擔'}</td><td class="num">${money(s,SC)}</td></tr>`:'').join('')}</table>`;
   $('#dlg').classList.add('on')};
 $('#dClose').onclick=()=>$('#dlg').classList.remove('on');
@@ -658,6 +687,7 @@ function renderMine(){
   const nv=T.net[me]||0,w=wallet(me);
   $('#pMine').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span>${esc(nm(me))} 的總花費</span><b class="num" style="font-size:26px">${fmt(tot)}</b></div>`+bars(bc,tot)
     +(FC!==SC?`<div class="tx"><span>身上剩下${esc(curN(FC))}現金</span><span class="amt num ${w<-0.004?'neg':''}">${money(w,FC)}</span></div>`:'')
+    +((T.kept[me]||0)>0.5?`<div class="tx"><span>信用卡回饋（自己留）</span><span class="amt num pos">${fmt(T.kept[me])}</span></div><div class="tx"><span>扣掉回饋後的實際花費</span><span class="amt num">${fmt(tot-T.kept[me])}</span></div>`:'')
     +`<div class="tx"><span>自己掏出的錢</span><span class="amt num">${fmt(T.paid[me]||0)}</span></div><div class="tx"><span>結算後</span><span class="amt num ${cls(nv)}">${nv>0.5?'應收 '+fmt(nv):nv<-0.5?'應付 '+fmt(-nv):'已平'}</span></div>`;
   $('#pList').innerHTML=L.length?'<div class="grp">'+L.map(({r,c})=>itemHtml(r,fmt(c.share[me]),`${esc(r.date)}・${(()=>{const ps=payersOf(r),mine=ps.find(p=>p.i===me);return ps.length===1?(mine?'自己付':esc(nm(ps[0].i))+' 付'):(mine?`自己付 ${money(mine.amt,r.cur)}`:'多人付')})()}・${splitTxt(r)}・全額 ${fmt(c.total)}`,false)).join('')+'</div>':'<div class="empty">這個人還沒有花費</div>';
 }
@@ -706,18 +736,27 @@ function fillSet(){
   $('#rateRow').hidden=FC===SC;$('#rateL').textContent=`參考匯率（刷卡）：1 ${curN(FC)} = ? ${curN(SC)}`;
   if(document.activeElement!==$('#rate'))$('#rate').value=cfg.rate;if(document.activeElement!==$('#fee'))$('#fee').value=cfg.fee;
   $('#rate').disabled=$('#fee').disabled=!canWrite;
+  if($('#rwIn').children.length!==P)$('#rwIn').innerHTML=IDX.map(i=>`<div class="prow"><span id="rwN${i}"></span><input type="number" id="rw${i}" inputmode="decimal" step="0.1" min="0" max="20" placeholder="0"><div class="mini" data-rwq="${i}"><button type="button" data-v="2.5">2.5</button><button type="button" data-v="3.5">3.5</button></div></div>`).join('');
+  IDX.forEach(i=>{$('#rwN'+i).textContent=nm(i);const el=$('#rw'+i);if(document.activeElement!==el)el.value=rwRate(i)||'';el.disabled=!canWrite;
+    $$(`[data-rwq="${i}"] button`).forEach(b=>{b.classList.toggle('on',+b.dataset.v===(+el.value||0));b.disabled=!canWrite})});
+  rwNet();
 }
+const rwNet=()=>{const f=+$('#fee').value||0,list=IDX.map(i=>[nm(i),+($('#rw'+i)||{}).value||0]).filter(x=>x[1]>0);
+  $('#rwNet').textContent=list.length?'扣掉手續費 '+f+'% 後的淨回饋：'+list.map(([n,v])=>`${n} ${Math.round((v-f)*100)/100}%`).join('、'):''};
+$('#rwIn').onclick=e=>{const b=e.target.closest('[data-rwq] button');if(!b||!canWrite)return;const i=b.parentElement.dataset.rwq,el=$('#rw'+i);el.value=(+el.value===+b.dataset.v)?'':b.dataset.v;
+  $$(`[data-rwq="${i}"] button`).forEach(x=>x.classList.toggle('on',+x.dataset.v===(+el.value||0)));rwNet()};
+$('#rwIn').oninput=rwNet;$('#fee').addEventListener('input',rwNet);
 $('#sf').onsubmit=async e=>{e.preventDefault();if(!canWrite)return;
-  const s={names:IDX.map(i=>$('#n'+i).value.trim()),rate:+$('#rate').value||cfg.rate,fee:+$('#fee').value>=0?+$('#fee').value:cfg.fee};
+  const s={names:IDX.map(i=>$('#n'+i).value.trim()),rate:+$('#rate').value||cfg.rate,fee:+$('#fee').value>=0?+$('#fee').value:cfg.fee,rewards:IDX.map(i=>Math.min(20,Math.max(0,+$('#rw'+i).value||0)))};
   if(s.names.some(x=>!x)){$('#setMsg').textContent='名字不能空白';return}
   $('#sfBtn').disabled=true;$('#setMsg').textContent='儲存中…';
   try{const d=await gs('tripSaveSettings',tok,tripId,JSON.stringify(s),trip.rev);applyTrip(d.trip);renderTrip();drawForm();cache();
     $('#setMsg').innerHTML=d.conflict?'設定剛被別人改過，已載入最新內容，請再改一次':'<span class="ok">設定已儲存 ✓</span>'}
   catch(err){$('#setMsg').textContent='沒有存到：'+emsg(err)}finally{$('#sfBtn').disabled=false}};
 $('#copyCsv').onclick=()=>{
-  const h=['日期','類別','項目','備註','原金額','幣別','付款方式','付款人','分法','匯率','換算金額','手續費','合計('+SC+')',...IDX.map(i=>nm(i)+'負擔')];
+  const h=['日期','類別','項目','備註','原金額','幣別','付款方式','付款人','分法','匯率','換算金額','手續費','刷卡回饋','回饋處理','回饋折抵','合計('+SC+')',...IDX.map(i=>nm(i)+'負擔')];
   const qt=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const lines=[h,...rows.slice().sort((a,b)=>(a.date+a.ts).localeCompare(b.date+b.ts)).map(r=>{const c=calc(r);return [r.date,catsTxt(r),r.item,r.note||'',r.amt,r.cur,payKind(r),payPlain(r),r.cat==='repay'?'給 '+nm(r.owner):r.split==='equal'?'平分':r.split==='one'?nm(r.owner)+'的':'各自',rateFor(r).toFixed(4),c.base.toFixed(curD(SC)),c.fee.toFixed(curD(SC)),c.total.toFixed(curD(SC)),...c.share.map(s=>s.toFixed(curD(SC)))]})].map(l=>l.map(qt).join(',')).join('\n');
+  const lines=[h,...rows.slice().sort((a,b)=>(a.date+a.ts).localeCompare(b.date+b.ts)).map(r=>{const c=calc(r);return [r.date,catsTxt(r),r.item,r.note||'',r.amt,r.cur,payKind(r),payPlain(r),r.cat==='repay'?'給 '+nm(r.owner):r.split==='equal'?'平分':r.split==='one'?nm(r.owner)+'的':'各自',rateFor(r).toFixed(4),c.base.toFixed(curD(SC)),c.fee.toFixed(curD(SC)),c.reward.toFixed(curD(SC)),c.reward>0.004?RMODES.find(x=>x[0]===rmodeOf(r))[1]:'',c.rwShared.toFixed(curD(SC)),c.total.toFixed(curD(SC)),...c.share.map(s=>s.toFixed(curD(SC)))]})].map(l=>l.map(qt).join(',')).join('\n');
   copyText(lines,$('#copyMsg'),'已複製，可直接貼到試算表 ✓')};
 async function copyText(text,msgEl,okMsg){
   try{await navigator.clipboard.writeText(text);msgEl.textContent=okMsg}
@@ -827,7 +866,7 @@ const roleTxt=r=>r==='owner'?'總管理員':'主辦人';
 async function openAdmin(){
   if(!adm)adm=LSg('tl.admin','');
   setMode('admin');go('admin');
-  $('#admMain').hidden=true;$('#admAuth').hidden=true;$('#admOut').hidden=true;
+  $('#admMain').hidden=true;$('#admAuth').hidden=true;$('#admOut').hidden=true;$('#v-admin').classList.add('auth');
   if(adm){try{await loadAdmin();return}catch(e){if(ecode(e)!=='AUTH'){$('#admErr').textContent=emsg(e)}adm='';LSs('tl.admin','')}}
   let st={hasAdmin:true};try{st=await gs('adminStatus')}catch(e){}
   $('#admAuth').hidden=false;$('#admPw2Row').hidden=$('#admNameRow').hidden=st.hasAdmin;$('#admAuth').dataset.setup=st.hasAdmin?'':'1';$('#admWho').textContent='';
@@ -844,7 +883,7 @@ $('#admAuth').onsubmit=async e=>{e.preventDefault();const pw=$('#admPw').value,u
 $('#admOut').onclick=()=>{adm='';LSs('tl.admin','');openAdmin()};
 async function loadAdmin(){
   const d=await gs('adminList',adm);admTrips=d.trips||[];admMe=d.me;admUsers=d.users||[];
-  $('#admAuth').hidden=true;$('#admMain').hidden=false;$('#admOut').hidden=false;
+  $('#admAuth').hidden=true;$('#admMain').hidden=false;$('#admOut').hidden=false;$('#v-admin').classList.remove('auth');
   const own=admMe.role==='owner';
   $('#admWho').textContent=`${admMe.name}・${roleTxt(admMe.role)}・帳號 ${admMe.username}`;
   $('#usersBox').hidden=!own;$('#bkOwner').hidden=!own;
@@ -897,7 +936,7 @@ function tripSheet(id,msg){
     else if(a==='arc'){try{await run('adminSetStatus',t.status==='archived'?'active':'archived');await loadAdmin();tripSheet(t.id,t.status==='archived'?'已重新開啟':'已封存')}catch(e){}}
     else if(a==='mgr'){const ids=$$('[data-mg]').filter(c=>c.checked).map(c=>c.dataset.mg);try{await run('adminSetManagers',JSON.stringify(ids));await loadAdmin();tripSheet(t.id,'共同管理者已更新')}catch(e){}}
     else if(a==='exp'){try{const d=await run('adminExportTrip');copyText(JSON.stringify(d),m,'備份已複製，可貼到記事本保存 ✓')}catch(e){}}
-    else if(a==='del'){x.innerHTML=`<div class="card" style="margin-top:10px"><p class="note danger" style="margin-top:0">刪除後帳本與所有帳目都會從試算表移除，無法復原。建議先「複製備份 JSON」。</p><label class="t">請輸入帳本名稱「${esc(t.name)}」確認</label><input type="text" id="shDel"><button class="save" id="shDelOk" style="background:var(--red)">永久刪除</button></div>`;
+    else if(a==='del'){x.innerHTML=`<div class="card" style="margin-top:10px"><p class="note danger" style="margin-top:0">刪除後帳本與所有帳目都會從試算表移除，無法復原。建議先「複製備份 JSON」。</p><label class="t">請輸入帳本名稱「${esc(t.name)}」確認</label><input type="text" id="shDel"><button class="save" id="shDelOk" style="background:var(--red);color:#fff">永久刪除</button></div>`;
       $('#shDelOk').onclick=async()=>{try{await run('adminDeleteTrip',$('#shDel').value);closeSheet();await loadAdmin()}catch(e){}}}
   };
 }
@@ -924,7 +963,7 @@ function userSheet(id,msg){
       if(a==='name'){await run('adminUpdateUser',$('#usName').value);await loadAdmin();await loadUsers();userSheet(u.id,'名稱已更新')}
       else if(a==='pw'){await run('adminResetUserPw',$('#usPw').value);userSheet(u.id,'密碼已重設，請把新的臨時密碼告訴對方')}
       else if(a==='act'){await run('adminSetUserActive',!u.active);await loadAdmin();await loadUsers();userSheet(u.id,u.active?'已停用':'已重新啟用')}
-      else if(a==='del'){$('#usExtra').innerHTML=`<div class="card" style="margin-top:10px"><p class="note danger" style="margin-top:0">刪除後，${esc(u.name)} 擁有的帳本會轉給你，也會從所有共同管理名單移除。帳本資料不會刪除。</p><button class="save" id="usDelOk" style="background:var(--red)">確定刪除</button></div>`;
+      else if(a==='del'){$('#usExtra').innerHTML=`<div class="card" style="margin-top:10px"><p class="note danger" style="margin-top:0">刪除後，${esc(u.name)} 擁有的帳本會轉給你，也會從所有共同管理名單移除。帳本資料不會刪除。</p><button class="save" id="usDelOk" style="background:var(--red);color:#fff">確定刪除</button></div>`;
         $('#usDelOk').onclick=async()=>{try{await gs('adminDeleteUser',adm,u.id);closeSheet();await loadAdmin()}catch(err){m.textContent=emsg(err)}}}
     }catch(err){}
   };
@@ -949,7 +988,7 @@ $('#impBtn').onclick=async()=>{if(importing)return;const m=$('#impMsg'),txt=$('#
 $('#admPwF').onsubmit=async e=>{e.preventDefault();const m=$('#apMsg');try{const d=await gs('adminChangePw',adm,$('#apOld').value,$('#apNew').value);adm=d.token;LSs('tl.admin',adm);$('#apOld').value=$('#apNew').value='';m.innerHTML='<span class="ok">已更換 ✓ 這個帳號在其他裝置需要重新登入</span>'}catch(err){m.textContent=emsg(err)}};
 
 /* ---------- 建立／編輯帳本 ---------- */
-let TF={names:[],cats:[],theme:['#d81f34']};
+let TF={names:[],cats:[],theme:['#F2B705']};
 function drawTfTheme(){const cur=JSON.stringify(TF.theme);
   $('#tfTheme').innerHTML=THEMES.map(([n,c],i)=>`<button type="button" data-th="${i}" class="${JSON.stringify(c)===cur?'on':''}"><i style="background:${stripe(c)}"></i>${esc(n)}</button>`).join('')}
 $('#tfTheme').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;TF.theme=THEMES[+b.dataset.th][1].slice();drawTfTheme()};
@@ -982,7 +1021,7 @@ function openTripForm(t){
   $('#tfTitle').textContent=t?'編輯帳本':'建立新帳本';$('#tfBtn').textContent=t?'儲存變更':'建立帳本';$('#tfPwRow').hidden=!!t;
   $('#tfName').value=t?t.name:'';$('#tfStart').value=t?ymd(t.start):'';$('#tfEnd').value=t?ymd(t.end):'';
   setCurSel('Fc',t?t.fc:'EUR');setCurSel('Sc',t?t.sc:'TWD');$('#tfRate').value=t?t.cfg.rate:'';$('#tfFee').value=t?t.cfg.fee:1.5;$('#tfPw').value='';
-  TF={names:t?t.cfg.names.slice():['我','',''],cats:JSON.parse(JSON.stringify(t&&t.cfg.cats&&t.cfg.cats.length?t.cfg.cats:DEFCATS)),theme:(t&&t.cfg.theme&&t.cfg.theme.length?t.cfg.theme:['#d81f34']).slice()};
+  TF={names:t?t.cfg.names.slice():['我','',''],cats:JSON.parse(JSON.stringify(t&&t.cfg.cats&&t.cfg.cats.length?t.cfg.cats:DEFCATS)),theme:(t&&t.cfg.theme&&t.cfg.theme.length?t.cfg.theme:['#F2B705']).slice()};
   drawTfNames();drawTfCats();drawTfTheme();tfRateLabel();
 }
 $('#tfBack').onclick=()=>openAdmin();
